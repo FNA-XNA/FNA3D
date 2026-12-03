@@ -52,7 +52,7 @@ add_definitions(
 	-DFNA3D_DRIVER_OPENGL
 )
 # SDL_GPU does not have a WASM backend, so don't enable it
-if(BUILD_SDL3 AND NOT EMSCRIPTEN)
+if(BUILD_SDL3)
 	add_definitions(-DFNA3D_DRIVER_SDL)
 endif()
 add_definitions(
