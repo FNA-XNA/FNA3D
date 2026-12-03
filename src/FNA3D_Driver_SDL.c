@@ -35,6 +35,13 @@
 #define MAX_UPLOAD_CYCLE_COUNT 4
 #define TRANSFER_BUFFER_SIZE 16777216 /* 16 MiB */
 
+#ifndef SDL_GPU_SHADERFORMAT_WGSL
+#define SDL_GPU_SHADERFORMAT_WGSL (1u << 6)
+#endif /* SDL_GPU_SHADERFORMAT_WGSL */
+#ifndef SDL_PROP_GPU_DEVICE_CREATE_SHADERS_WGSL_BOOLEAN
+#define SDL_PROP_GPU_DEVICE_CREATE_SHADERS_WGSL_BOOLEAN "SDL.gpu.device.create.shaders.wgsl"
+#endif /* SDL_PROP_GPU_DEVICE_CREATE_SHADERS_WGSL_BOOLEAN */
+
 static inline SDL_GPUSampleCount XNAToSDL_SampleCount(int32_t sampleCount)
 {
 	if (sampleCount <= 1)
@@ -4310,6 +4317,7 @@ static SDL_PropertiesID SDLGPU_INTERNAL_FillProperties(bool debugMode)
 	SDL_SetBooleanProperty(props, SDL_PROP_GPU_DEVICE_CREATE_SHADERS_DXIL_BOOLEAN, !!(formats & SDL_GPU_SHADERFORMAT_DXIL));
 	SDL_SetBooleanProperty(props, SDL_PROP_GPU_DEVICE_CREATE_SHADERS_MSL_BOOLEAN, !!(formats & SDL_GPU_SHADERFORMAT_MSL));
 	SDL_SetBooleanProperty(props, SDL_PROP_GPU_DEVICE_CREATE_SHADERS_METALLIB_BOOLEAN, !!(formats & SDL_GPU_SHADERFORMAT_METALLIB));
+	SDL_SetBooleanProperty(props, SDL_PROP_GPU_DEVICE_CREATE_SHADERS_WGSL_BOOLEAN, !!(formats & SDL_GPU_SHADERFORMAT_WGSL));
 
 	SDL_SetBooleanProperty(props, "SDL.gpu.device.create.feature.clip_distance", false);
 	SDL_SetBooleanProperty(props, "SDL.gpu.device.create.feature.depth_clamping", false);
