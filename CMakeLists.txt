@@ -138,11 +138,13 @@ if(TRACING_SUPPORT)
 		$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/MojoShader>
 	)
 	if(EMSCRIPTEN)
+		enable_language(CXX) # Emscripten fusses about WebGPU needing C++, so just enable this here...
 		set_target_properties(fna3d_replay PROPERTIES SUFFIX ".html")
 		target_link_options(fna3d_replay PRIVATE "-sEXIT_RUNTIME=1")
 		target_link_options(fna3d_replay PRIVATE "-sFULL_ES3")
 		target_link_options(fna3d_replay PRIVATE "-sASSERTIONS") # helpful for debugging!
 		target_link_options(fna3d_replay PRIVATE "-sSTACK_SIZE=1048576") # 1MiB
+		target_link_options(fna3d_replay PRIVATE "-sALLOW_MEMORY_GROWTH")
 		target_link_options(fna3d_replay PRIVATE "SHELL:--embed-file FNA3D_Trace.bin")
 	elseif(BUILD_SDL3)
 		add_executable(fna3d_dumpspirv dumpspirv/dumpspirv.c)
