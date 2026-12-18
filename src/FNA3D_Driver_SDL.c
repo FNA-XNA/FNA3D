@@ -1205,9 +1205,19 @@ static void SDLGPU_SwapBuffers(
 			renderer->renderCommandBuffer,
 			&blitInfo
 		);
-	}
 
-	SDLGPU_INTERNAL_FlushCommands(renderer);
+		SDLGPU_INTERNAL_FlushCommands(renderer);
+	}
+	else
+	{
+		/* Acquiring waits for a frame in flight only when there is a
+		 * swapchain to present to. For a hidden window SDL returns no
+		 * texture before waiting on anything, so without a wait here
+		 * frames heavier on the GPU than on the CPU queue without end.
+		 * Nothing is shown, so losing the pipelining costs nothing.
+		 */
+		SDLGPU_INTERNAL_FlushCommandsAndStall(renderer);
+	}
 
 	/* Reset bound RT state */
 	for (i = 0; i < renderer->boundRenderTargetCount; i += 1)
