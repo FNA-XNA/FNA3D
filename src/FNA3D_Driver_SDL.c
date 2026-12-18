@@ -1130,7 +1130,7 @@ static void SDLGPU_SwapBuffers(
 	void* overrideWindowHandle
 ) {
 	SDLGPU_Renderer *renderer = (SDLGPU_Renderer*) driverData;
-	SDL_GPUTexture *swapchainTexture;
+	SDL_GPUTexture *swapchainTexture = NULL;
 	SDL_GPUBlitInfo blitInfo;
 	uint32_t width, height;
 	uint32_t i;
@@ -1207,7 +1207,20 @@ static void SDLGPU_SwapBuffers(
 		);
 	}
 
-	SDLGPU_INTERNAL_FlushCommands(renderer);
+	if (swapchainTexture != NULL)
+	{
+		SDLGPU_INTERNAL_FlushCommands(renderer);
+	}
+	else
+	{
+		/* Acquiring waits for a frame in flight only when there is a
+		 * swapchain to present to. For a hidden window SDL returns no
+		 * texture before waiting on anything, so without a wait here
+		 * frames heavier on the GPU than on the CPU queue without end.
+		 * Nothing is shown, so losing the pipelining costs nothing.
+		 */
+		SDLGPU_INTERNAL_FlushCommandsAndStall(renderer);
+	}
 
 	/* Reset bound RT state */
 	for (i = 0; i < renderer->boundRenderTargetCount; i += 1)
