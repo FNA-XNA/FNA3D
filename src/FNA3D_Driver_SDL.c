@@ -1130,7 +1130,7 @@ static void SDLGPU_SwapBuffers(
 	void* overrideWindowHandle
 ) {
 	SDLGPU_Renderer *renderer = (SDLGPU_Renderer*) driverData;
-	SDL_GPUTexture *swapchainTexture = NULL;
+	SDL_GPUTexture *swapchainTexture;
 	SDL_GPUBlitInfo blitInfo;
 	uint32_t width, height;
 	uint32_t i;
@@ -1205,10 +1205,7 @@ static void SDLGPU_SwapBuffers(
 			renderer->renderCommandBuffer,
 			&blitInfo
 		);
-	}
 
-	if (swapchainTexture != NULL)
-	{
 		SDLGPU_INTERNAL_FlushCommands(renderer);
 	}
 	else
